@@ -105,7 +105,7 @@ export function Home({ onSession }: Props) {
 
       <section className="android" id="android">
         <div className="android-card">
-          <img className="android-icon" src="/icons/icon-192.png?v=1" alt="" width="96" height="96" />
+          <img className="android-icon" src="/icons/icon-192.png?v=2" alt="" width="96" height="96" />
           <div className="android-body">
             <span className="android-badge">{t('appBadge')} · v{ANDROID.version}</span>
             <h2>{t('appTitle')}</h2>

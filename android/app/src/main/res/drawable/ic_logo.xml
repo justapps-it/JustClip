@@ -1,2 +1,17 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="52dp" android:height="52dp" android:viewportWidth="13" android:viewportHeight="13">
-<path android:fillColor="#141414" android:pathData="M0,0h13v13h-13z"/><path android:fillColor="#f2efe6" android:pathData="M2,2h1v1h-1zM2,4h1v1h-1zM2,5h1v1h-1zM2,6h1v1h-1zM2,7h1v1h-1zM2,8h1v1h-1zM2,9h1v1h-1zM2,10h1v1h-1zM3,2h1v1h-1zM3,4h1v1h-1zM3,10h1v1h-1zM4,4h1v1h-1zM4,10h1v1h-1zM5,4h1v1h-1zM5,10h1v1h-1zM6,2h1v1h-1zM6,4h1v1h-1zM6,10h1v1h-1zM7,2h1v1h-1zM7,4h1v1h-1zM7,10h1v1h-1zM8,4h1v1h-1zM8,10h1v1h-1zM9,4h1v1h-1zM9,10h1v1h-1zM10,2h1v1h-1zM10,4h1v1h-1zM10,5h1v1h-1zM10,6h1v1h-1zM10,7h1v1h-1zM10,8h1v1h-1zM10,9h1v1h-1zM10,10h1v1h-1z"/><path android:fillColor="#ff5a1f" android:pathData="M4,2h1v1h-1zM5,2h1v1h-1zM5,5h1v1h-1zM5,6h1v1h-1zM5,7h1v1h-1zM5,8h1v1h-1zM5,9h1v1h-1zM6,6h1v1h-1zM6,7h1v1h-1zM6,8h1v1h-1zM7,7h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1z"/></vector>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- just-Clip logo for the app header: ink square with the symbol (the caller rounds the corners). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#ff141414"
+        android:pathData="M0,0h100v100h-100z" />
+    <path
+        android:fillColor="#fff2efe6"
+        android:pathData="M26.39 24.24H37.43A2.15 2.15 0 0 1 39.57 26.39V37.43A2.15 2.15 0 0 1 37.43 39.57H26.39A2.15 2.15 0 0 1 24.24 37.43V26.39A2.15 2.15 0 0 1 26.39 24.24ZM44.48 24.24H55.52A2.15 2.15 0 0 1 57.67 26.39V37.43A2.15 2.15 0 0 1 55.52 39.57H44.48A2.15 2.15 0 0 1 42.33 37.43V26.39A2.15 2.15 0 0 1 44.48 24.24ZM62.57 24.24H73.61A2.15 2.15 0 0 1 75.76 26.39V37.43A2.15 2.15 0 0 1 73.61 39.57H62.57A2.15 2.15 0 0 1 60.43 37.43V26.39A2.15 2.15 0 0 1 62.57 24.24ZM26.39 60.43H37.43A2.15 2.15 0 0 1 39.57 62.57V73.61A2.15 2.15 0 0 1 37.43 75.76H26.39A2.15 2.15 0 0 1 24.24 73.61V62.57A2.15 2.15 0 0 1 26.39 60.43ZM44.48 60.43H55.52A2.15 2.15 0 0 1 57.67 62.57V73.61A2.15 2.15 0 0 1 55.52 75.76H44.48A2.15 2.15 0 0 1 42.33 73.61V62.57A2.15 2.15 0 0 1 44.48 60.43ZM62.57 60.43H73.61A2.15 2.15 0 0 1 75.76 62.57V73.61A2.15 2.15 0 0 1 73.61 75.76H62.57A2.15 2.15 0 0 1 60.43 73.61V62.57A2.15 2.15 0 0 1 62.57 60.43Z" />
+    <path
+        android:fillColor="#ffff5a1f"
+        android:pathData="M42.33 50A7.67 7.67 0 1 0 57.67 50A7.67 7.67 0 1 0 42.33 50Z" />
+</vector>

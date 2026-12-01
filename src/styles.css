@@ -142,7 +142,6 @@ main {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  image-rendering: pixelated;
 }
 .top-actions {
   display: flex;
@@ -457,7 +456,6 @@ main {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  image-rendering: pixelated;
 }
 .top-actions {
   display: flex;
@@ -1566,7 +1564,6 @@ input[type='checkbox'] {
   width: 96px;
   height: 96px;
   border-radius: 24px;
-  image-rendering: pixelated;
   box-shadow: 0 10px 30px rgba(255, 90, 31, 0.25);
 }
 .android-badge {

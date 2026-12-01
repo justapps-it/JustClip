@@ -68,7 +68,7 @@ export default function App() {
               }
             }}
           >
-            <img src="/favicon.svg?v=1" alt="" width="32" height="32" />
+            <img src="/favicon.svg?v=2" alt="" width="32" height="32" />
             <span>JustClip</span>
           </a>
           <nav className="top-actions">
