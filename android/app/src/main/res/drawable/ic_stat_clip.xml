@@ -1,1 +1,14 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="13" android:viewportHeight="13"><path android:fillColor="#FFFFFFFF" android:pathData="M2,2h1v1h-1zM2,4h1v1h-1zM2,5h1v1h-1zM2,6h1v1h-1zM2,7h1v1h-1zM2,8h1v1h-1zM2,9h1v1h-1zM2,10h1v1h-1zM3,2h1v1h-1zM3,4h1v1h-1zM3,10h1v1h-1zM4,2h1v1h-1zM4,4h1v1h-1zM4,10h1v1h-1zM5,2h1v1h-1zM5,4h1v1h-1zM5,5h1v1h-1zM5,6h1v1h-1zM5,7h1v1h-1zM5,8h1v1h-1zM5,9h1v1h-1zM5,10h1v1h-1zM6,2h1v1h-1zM6,4h1v1h-1zM6,6h1v1h-1zM6,7h1v1h-1zM6,8h1v1h-1zM6,10h1v1h-1zM7,2h1v1h-1zM7,4h1v1h-1zM7,7h1v1h-1zM7,10h1v1h-1zM8,2h1v1h-1zM8,4h1v1h-1zM8,10h1v1h-1zM9,2h1v1h-1zM9,4h1v1h-1zM9,10h1v1h-1zM10,2h1v1h-1zM10,4h1v1h-1zM10,5h1v1h-1zM10,6h1v1h-1zM10,7h1v1h-1zM10,8h1v1h-1zM10,9h1v1h-1zM10,10h1v1h-1z"/></vector>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- just-Clip status bar icon: the symbol, white. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#ffffffff"
+        android:pathData="M2.83 2H7.12A0.83 0.83 0 0 1 7.95 2.83V7.12A0.83 0.83 0 0 1 7.12 7.95H2.83A0.83 0.83 0 0 1 2 7.12V2.83A0.83 0.83 0 0 1 2.83 2ZM9.86 2H14.14A0.83 0.83 0 0 1 14.98 2.83V7.12A0.83 0.83 0 0 1 14.14 7.95H9.86A0.83 0.83 0 0 1 9.02 7.12V2.83A0.83 0.83 0 0 1 9.86 2ZM16.88 2H21.17A0.83 0.83 0 0 1 22 2.83V7.12A0.83 0.83 0 0 1 21.17 7.95H16.88A0.83 0.83 0 0 1 16.05 7.12V2.83A0.83 0.83 0 0 1 16.88 2ZM2.83 16.05H7.12A0.83 0.83 0 0 1 7.95 16.88V21.17A0.83 0.83 0 0 1 7.12 22H2.83A0.83 0.83 0 0 1 2 21.17V16.88A0.83 0.83 0 0 1 2.83 16.05ZM9.86 16.05H14.14A0.83 0.83 0 0 1 14.98 16.88V21.17A0.83 0.83 0 0 1 14.14 22H9.86A0.83 0.83 0 0 1 9.02 21.17V16.88A0.83 0.83 0 0 1 9.86 16.05ZM16.88 16.05H21.17A0.83 0.83 0 0 1 22 16.88V21.17A0.83 0.83 0 0 1 21.17 22H16.88A0.83 0.83 0 0 1 16.05 21.17V16.88A0.83 0.83 0 0 1 16.88 16.05Z" />
+    <path
+        android:fillColor="#ffffffff"
+        android:pathData="M9.02 12A2.98 2.98 0 1 0 14.98 12A2.98 2.98 0 1 0 9.02 12Z" />
+</vector>
