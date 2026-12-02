@@ -5,15 +5,7 @@ import { detectLang, I18n, translator, type Lang } from './i18n';
 import type { Session } from './session';
 
 const REPO = 'https://github.com/justapps-it/just-clip';
-type Theme = 'light' | 'dark' | 'auto';
 
-function pref<T extends string>(key: string, fallback: T): T {
-  try {
-    return (localStorage.getItem(key) as T) || fallback;
-  } catch {
-    return fallback;
-  }
-}
 function savePref(key: string, v: string) {
   try {
     localStorage.setItem(key, v);
@@ -33,16 +25,10 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const [theme, setTheme] = useState<Theme>(() => pref<Theme>('justclip-theme', 'auto'));
   useEffect(() => {
-    if (theme === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-    savePref('justclip-theme', theme);
-  }, [theme]);
-  const toggleTheme = () => {
-    const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme(dark ? 'light' : 'dark');
-  };
+    // Just UI is dark only.
+    document.documentElement.dataset.theme = 'dark';
+  }, []);
 
   const [session, setSession] = useState<Session | null>(null);
   useEffect(() => {
@@ -68,8 +54,10 @@ export default function App() {
               }
             }}
           >
-            <img src="/favicon.svg?v=2" alt="" width="32" height="32" />
-            <span>JustClip</span>
+            <img src="/icons/just-clip.svg?v=5" alt="" width="36" height="36" />
+            <span className="wordmark">
+              <span>just </span>Clip
+            </span>
           </a>
           <nav className="top-actions">
             <a className="app-pill" href="/#android" onClick={() => session && back()}>
@@ -83,11 +71,6 @@ export default function App() {
             </a>
             <button className="icon-btn" onClick={() => setLang(lang === 'it' ? 'en' : 'it')} aria-label={t('language_')} title={t('language_')}>
               <span className="lang">{lang === 'it' ? 'EN' : 'IT'}</span>
-            </button>
-            <button className="icon-btn" onClick={toggleTheme} aria-label={t('theme')} title={t('theme')}>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="currentColor" />
-              </svg>
             </button>
             <a className="icon-btn" href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
               <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
