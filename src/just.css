@@ -1,0 +1,330 @@
+/* Just UI for the JustApps web apps: the dark Just palette, pieces joined
+   with 3px gaps, white pills for the main action, orange only as an accent.
+   Loaded after styles.css, so it only overrides. */
+:root,
+:root[data-theme='dark'],
+:root[data-theme='light'] {
+  --bg: #0c0c0f;
+  --card: #1a1a1f;
+  --piece: #26262c;
+  --piece-hover: #303037;
+  --active: #4a4a53;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --line: rgba(255, 255, 255, 0.1);
+  --soft: #26262c;
+  --orange-soft: rgba(255, 90, 31, 0.16);
+  --danger: #ff8f8f;
+  --ok: #30d158;
+  --shadow: none;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #0c0c0f;
+    --card: #1a1a1f;
+    --text: #fff;
+    --muted: rgba(255, 255, 255, 0.65);
+    --line: rgba(255, 255, 255, 0.1);
+    --soft: #26262c;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- header: logo + a framed bar of round pieces ---------- */
+.top {
+  height: auto;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: linear-gradient(var(--bg) 55%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+}
+.brand .wordmark > span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.top-actions {
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.top-actions .icon-btn,
+.top-actions .nav-link,
+.top-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  min-width: 42px;
+  width: auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--piece);
+  color: var(--text);
+  box-shadow: none;
+  font-weight: 600;
+  text-decoration: none;
+  transform: none;
+  transition: background 0.3s var(--ease);
+}
+.top-actions .icon-btn {
+  padding: 0;
+}
+.top-actions .icon-btn:hover,
+.top-actions .nav-link:hover,
+.top-actions .btn:hover {
+  background: var(--piece-hover);
+  color: var(--text);
+}
+.top-actions > :first-child { border-radius: 999px 6px 6px 999px; }
+.top-actions > :last-child { border-radius: 6px 999px 999px 6px; }
+.top-actions > :only-child { border-radius: 999px; }
+@media (max-width: 560px) {
+  .top-actions .hide-sm {
+    display: none;
+  }
+  .top-actions > :not(.hide-sm):first-of-type {
+    border-radius: 999px 6px 6px 999px;
+  }
+}
+
+/* ---------- buttons, chips, segmented controls ---------- */
+.btn {
+  border-radius: 999px;
+  background: var(--piece);
+  color: var(--text);
+  box-shadow: none;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--piece-hover);
+  transform: none;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn.primary {
+  background: #fff;
+  color: #000;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #e9e9ee;
+}
+.btn.accent {
+  background: var(--orange);
+  color: #fff;
+}
+.btn.accent:hover:not(:disabled) {
+  background: #ff6e3a;
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.ghost:hover:not(:disabled) {
+  background: var(--piece);
+}
+.chip {
+  border-radius: 999px;
+  background: var(--piece);
+  box-shadow: none;
+}
+.chip:hover {
+  background: var(--piece-hover);
+  box-shadow: none;
+}
+.seg {
+  gap: 3px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+.seg button {
+  background: var(--piece);
+  color: var(--text);
+  border-radius: 6px;
+  transition: background 0.3s var(--ease), border-radius 0.3s var(--ease);
+}
+.seg button:first-child { border-radius: 999px 6px 6px 999px; }
+.seg button:last-child { border-radius: 6px 999px 999px 6px; }
+.seg button.on {
+  background: #fff;
+  color: #000;
+  box-shadow: none;
+  border-radius: 999px;
+}
+
+/* ---------- surfaces ---------- */
+.card,
+.modal-card,
+.picker-pop,
+.qr-card,
+.live-card,
+.moment,
+.device,
+.transfer {
+  background: var(--card);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.card.status-done { border-color: color-mix(in srgb, var(--ok) 55%, transparent); box-shadow: none; }
+.card.status-error { border-color: color-mix(in srgb, var(--danger) 55%, transparent); box-shadow: none; }
+.card.status-running { box-shadow: none; }
+.drop {
+  background: var(--card);
+  box-shadow: none;
+  border: 1px solid var(--line);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.drop:hover,
+.drop:focus-visible,
+.dragging .drop {
+  background: #202026;
+  box-shadow: none;
+  border-color: var(--orange);
+}
+.drop-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--piece);
+}
+.drop.compact .drop-icon {
+  width: 42px;
+  height: 42px;
+}
+.drop-text .link {
+  color: var(--text);
+  text-decoration-color: var(--orange);
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']),
+select,
+textarea {
+  background: var(--piece);
+  border-color: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* ---------- lists: joined rows like the Just list ---------- */
+.cards,
+.devices,
+.transfers,
+.moments,
+.vods {
+  gap: 3px;
+}
+.cards > .card,
+.devices > .device,
+.transfers > .transfer,
+.vods > * {
+  border: 0;
+  border-radius: 6px;
+  background: var(--piece);
+}
+.cards > .card:first-child,
+.devices > .device:first-child,
+.transfers > .transfer:first-child,
+.vods > :first-child {
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+.cards > .card:last-child,
+.devices > .device:last-child,
+.transfers > .transfer:last-child,
+.vods > :last-child {
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+.cards > .card.status-done { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ok) 55%, transparent); }
+.cards > .card.status-error { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent); }
+
+/* Format grids: square pieces, white when chosen */
+.picker-item,
+.catalog-item {
+  border-radius: 6px;
+  background: var(--piece);
+  box-shadow: none;
+}
+.picker-item:hover,
+.catalog-item:hover {
+  background: var(--piece-hover);
+}
+.picker-item.on,
+.picker-item[aria-selected='true'] {
+  background: #fff;
+  color: #000;
+}
+.picker-button,
+.badge {
+  border-radius: 999px;
+  box-shadow: none;
+}
+.picker-button {
+  background: var(--piece);
+}
+
+/* Android promo: ink card with the orange ring, as on the Just apps */
+.android-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.foot {
+  color: var(--muted);
+}
+
+/* Text fields: one round piece; the link field and its button pair up */
+.link-input,
+.hook-input,
+.name-input,
+.code-input,
+.text-input {
+  border-radius: 999px;
+  background: var(--piece);
+  box-shadow: none;
+}
+.link-input:focus,
+.hook-input:focus,
+.name-input:focus,
+.code-input:focus,
+.text-input:focus {
+  box-shadow: none;
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.btn.big {
+  border-radius: 999px;
+}
+.me-name {
+  border-radius: 999px;
+  background: var(--piece);
+  box-shadow: none;
+}
+.me-name:hover {
+  background: var(--piece-hover);
+}
