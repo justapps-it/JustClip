@@ -1,0 +1,5 @@
+[package]
+name = "justclip"
+title = "JustClip"
+app_id = "it.justapps.clip"
+version = "1.0.0"
