@@ -34,6 +34,14 @@ let verticale = false
 let cartella = ""
 let ffmpeg = false
 
+# «Tutta la chat»: un blocco alla volta, a ogni tic della finestra, così
+# la barra avanza e si può fermare.
+let tutto = false
+# I momenti in ordine di tempo o dal più forte.
+let per_forza = false
+# Le clip già fatte, nella cartella.
+let fatte = []
+
 # ------------------------------------------------------------ rete
 
 fn chiedi(percorso)
@@ -130,14 +138,40 @@ fn analizza()
     ricalcola()
 
 fn analizza_tutto()
-    while video != nil and analizzato < video["duration"] and errore == ""
-        analizza()
+    tutto = not tutto
+
+fn tic()
+    if not tutto
+        return
+    if video == nil or analizzato >= video["duration"] or errore != ""
+        tutto = false
+        return
+    analizza()
+    if analizzato >= video["duration"]
+        tutto = false
+
+fn ogni()
+    if tutto
+        return 30
+    return 0
+
+fn ordina(f)
+    per_forza = f
+    ricalcola()
+
+fn elenca_fatte()
+    match fs.list(cartella)
+        Ok(nomi) => fatte = reversed(filter(nomi, |n| ends_with(n, ".mp4")))
+        Err(e) => fatte = []
 
 fn ricalcola()
     if video == nil
         return
     momenti = picchi.trova(messaggi, 0, analizzato, sensibilita, max(durata, 20), 25)
-    sort(momenti, |m| m["t"])
+    if per_forza
+        sort(momenti, |m| 0.0 - m["z"])
+    else
+        sort(momenti, |m| m["t"])
     if len(momenti) == 0 and analizzato > 0
         avviso = "Ancora nessun momento: prova una sensibilità più alta o analizza altra chat."
     else
@@ -201,6 +235,7 @@ fn esporta(m)
         Ok(r) =>
             if r["code"] == 0
                 avviso = "Clip salvata in {file}"
+                elenca_fatte()
                 os.notify("Clip pronta", nome_file(m, forma))
             else
                 errore = "FFmpeg non è riuscito a fare la clip: {ultima_riga(r["stdout"] + r["stderr"])}"
@@ -257,6 +292,7 @@ fn codifica(testo)
     return fuori
 
 fn chiudi()
+    tutto = false
     video = nil
     messaggi = []
     momenti = []
@@ -266,12 +302,17 @@ fn chiudi()
 
 cartella = cartella_clip()
 trova_ffmpeg()
+elenca_fatte()
 
 view
-    window "JustClip" width: 1000, height: 680, accent: "#FF4081"
+    window "JustClip" width: 1000, height: 680, accent: "#FF4081", every: ogni() -> tic()
         split
             column width: 260, gap: 10
-                header "JustClip" description: "Le clip migliori di una live"
+                row gap: 12
+                    image "icon.png" width: 44, height: 44, radius: 11
+                    column gap: 0
+                        label "JustClip" weight: "bold"
+                        label "Le clip migliori di una live" size: 12, color: "muted"
                 input link text: "Video di Twitch", placeholder: "twitch.tv/videos/…"
                 button "Trova i momenti" icon: "sparkles", style: "primary", stretch: true -> apri()
                 section "Sensibilità"
@@ -297,6 +338,12 @@ view
                     if errore != ""
                         alert errore tone: "warning"
                     empty "Incolla un link" icon: "clapperboard", description: "JustClip legge la chat del video e trova dove esplode: risate, hype, emoji, maiuscole"
+                    if len(fatte) > 0
+                        section "Le tue clip" trailing: "{len(fatte)}"
+                        scroll height: 200
+                            list
+                                for f in fatte
+                                    item f icon: "film", description: cartella
                     card
                         feature "Dalla chat" icon: "message-circle", description: "Gli stessi calcoli dell'app web: volume dei messaggi e quota di reazioni"
                         feature "Orizzontali o verticali" icon: "smartphone", description: "16:9 com'è il video, o 9:16 tagliato al centro"
@@ -305,12 +352,22 @@ view
                     header video["title"] description: "{video["channel"]} · {orario(video["duration"])}" -> chiudi()
                         if analizzato < video["duration"]
                             button "Altri 20 minuti" icon: "plus" -> analizza()
-                            button "Tutta la chat" icon: "fast-forward" -> analizza_tutto()
+                            if tutto
+                                button "Ferma" icon: "pause" -> analizza_tutto()
+                            else
+                                button "Tutta la chat" icon: "fast-forward" -> analizza_tutto()
                     progress quota() text: "Chat analizzata fino a {orario(analizzato)}"
                     if errore != ""
                         alert errore tone: "warning"
                     if avviso != ""
                         alert avviso tone: "success"
+                    if len(momenti) > 1
+                        row gap: 10
+                            label "{len(momenti)} momenti" color: "muted", size: 13
+                            spacer
+                            group direction: "row"
+                                button "Per tempo" icon: "clock", selected: not per_forza -> ordina(false)
+                                button "Più forti" icon: "flame", selected: per_forza -> ordina(true)
                     if len(momenti) == 0
                         empty "Nessun momento" icon: "search", description: "{len(messaggi)} messaggi letti finora"
                     scroll height: 440
